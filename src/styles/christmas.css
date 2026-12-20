@@ -1,0 +1,47 @@
+/* All colors are scoped to the calendar, including the system dark palette. */
+:root[data-christmas] {
+  --text:#14382e; --muted:#566b63; --panel:#ffffffed; --line:#19534222;
+  --blue:#ab2341; --blue-soft:#e5f5ed; --fir:#0a6953; --field:#f6faf8; --seam:#a4cbb9;
+  --snow:#f3f8f5; --glow:#ffe6ba82; --frost:#94d6be59; --berry:#bd2749;
+  background:var(--snow); color:var(--text); color-scheme:light;
+}
+@media(prefers-color-scheme:dark) {
+  :root[data-christmas] {
+    color-scheme:dark;
+    --text:#f3f8f6; --muted:#b4c9c0; --panel:#152c26f5; --line:#b0e9cd29;
+    --blue:#ff9db0; --blue-soft:#1b4238; --fir:#85e7bf; --field:#112720; --seam:#3c7464;
+    --snow:#0d1c1a; --glow:#d4853921; --frost:#17765b38; --berry:#aa2342;
+  }
+}
+[data-christmas] .site-shell {
+  background:radial-gradient(ellipse 58% 36% at 90% 0,var(--glow),transparent),
+    radial-gradient(ellipse 65% 48% at 25% 0,var(--frost),transparent),var(--snow);
+}
+[data-christmas] .brand img {object-fit:contain;border-radius:0;filter:drop-shadow(0 2px 2px #3d15142a)}
+[data-christmas] .brand {color:var(--text)}
+[data-christmas] .site-header {background:var(--panel);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+[data-christmas] .page-heading {position:relative;isolation:isolate}
+[data-christmas] .page-heading::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  top:-28px;right:0;width:min(40%,300px);aspect-ratio:3;
+  background:url(/static/christmas-pine.webp) right top/contain no-repeat;
+}
+[data-christmas] .page-heading h1 {color:var(--fir)}
+[data-christmas] .panel {box-shadow:0 10px 32px #0f443409,inset 0 1px 0 #fff2}
+[data-christmas] :is(.topbar strong,.panel h2,.field-heading label,.result-heading>span,.guide-list,.subscription-url.ready) {color:var(--text)}
+[data-christmas] :is(.quiet-button,.text-link,.top-nav a.active,.status.ready,.feature.is-selected,.feedback:not(:empty)),
+[data-christmas] .guide-list li::marker {color:var(--fir)}
+[data-christmas] :is(.feature,.subscription-url,.token-control input,button:not(.quiet-button)) {background:var(--field);border-color:var(--line);color:var(--text)}
+[data-christmas] :is(.top-nav a:hover,.feature.is-selected,button:hover:not(:disabled)) {color:var(--fir);background:var(--blue-soft);border-color:var(--seam)}
+[data-christmas] .feature input {accent-color:#0c755a}
+[data-christmas] .token-control input::placeholder {color:var(--muted)}
+[data-christmas] button.primary:not(.quiet-button) {color:#fff;background:var(--berry);border-color:var(--berry)}
+[data-christmas] button.primary:hover:not(:disabled) {color:#fff;background:#931632;border-color:#931632}
+[data-christmas] :is(.error,.selection-count) {color:var(--blue)}
+[data-christmas] :focus-visible {outline-color:var(--fir)}
+@media(max-width:850px) {
+  [data-christmas] .page-heading::after {width:min(35%,195px);top:-11px}
+}
+@media(max-width:560px) {
+  [data-christmas] .page-heading::after {width:min(43%,145px);top:-10px}
+}
