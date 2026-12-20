@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import { isChristmas, observeChristmas } from '../../lib/christmas';
 import { MODULE_PATH } from '../../modules/catalog';
 
-const icon = (holiday: boolean) => holiday ? '/static/christmas-pot.webp' : '/static/crazy-dave.png';
+const icon = (holiday: boolean) => holiday ? '/static/christmas-dave.webp' : '/static/crazy-dave.png';
 
 export function Header() {
   const [holiday, setHoliday] = useState(() => isChristmas(Date.now()));
